@@ -1,0 +1,51 @@
+Interaction_ID,Query_Type,Response_Time_Sec,Resolution_Status,Customer_Rating,Number_of_Interactions
+1001,Order Status,1.5,Resolved,5,3
+1002,Order Status,1.8,Resolved,5,3
+1003,Order Status,2.0,Resolved,5,3
+1004,Order Status,2.1,Resolved,5,3
+1005,Order Status,2.2,Resolved,5,3
+1006,Order Status,2.3,Resolved,5,3
+1007,Order Status,2.4,Resolved,4,3
+1008,Order Status,2.5,Resolved,4,3
+1009,Order Status,2.6,Resolved,4,3
+1010,Order Status,2.7,Resolved,4,3
+1011,Order Status,2.8,Unresolved,5,3
+1012,Payment Issue,6.542105263157895,Resolved,1,3
+1013,Payment Issue,6.842105263157895,Resolved,1,3
+1014,Payment Issue,7.1421052631578945,Resolved,2,3
+1015,Payment Issue,7.342105263157895,Resolved,2,3
+1016,Payment Issue,7.542105263157895,Unresolved,2,3
+1017,Payment Issue,7.842105263157895,Unresolved,2,3
+1018,Payment Issue,8.142105263157895,Unresolved,3,3
+1019,Payment Issue,8.342105263157896,Unresolved,4,3
+1020,Product Information,1.5,Resolved,5,3
+1021,Product Information,1.8,Resolved,5,3
+1022,Product Information,2.0,Resolved,5,3
+1023,Product Information,2.1,Resolved,5,3
+1024,Product Information,2.2,Resolved,5,3
+1025,Product Information,2.4,Resolved,5,3
+1026,Product Information,2.5,Resolved,4,3
+1027,Refund,2.5,Resolved,2,3
+1028,Refund,3.0,Resolved,2,3
+1029,Refund,3.5,Resolved,2,3
+1030,Refund,4.0,Resolved,3,3
+1031,Refund,4.2,Resolved,3,3
+1032,Refund,4.5,Resolved,4,3
+1033,Refund,4.8,Resolved,4,3
+1034,Refund,5.542105263157895,Unresolved,4,3
+1035,Refund,5.842105263157895,Unresolved,4,2
+1036,Refund,6.342105263157895,Unresolved,5,2
+1037,Return Request,4.8,Resolved,1,2
+1038,Return Request,4.9,Resolved,2,2
+1039,Return Request,5.0,Resolved,2,2
+1040,Return Request,5.442105263157894,Resolved,3,2
+1041,Return Request,5.542105263157895,Unresolved,3,2
+1042,Return Request,5.6421052631578945,Unresolved,4,2
+1043,Return Request,6.342105263157895,Unresolved,4,2
+1044,Technical Support,4.2,Resolved,1,2
+1045,Technical Support,4.8,Resolved,2,2
+1046,Technical Support,5.0,Resolved,3,2
+1047,Technical Support,5.442105263157894,Resolved,3,2
+1048,Technical Support,5.6421052631578945,Unresolved,3,2
+1049,Technical Support,5.842105263157895,Unresolved,4,2
+1050,Technical Support,6.542105263157895,Unresolved,4,2
