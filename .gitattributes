@@ -1,2 +1,4 @@
-*.bat text eol=crlf
 *.pdf binary
+*.exe binary
+*.zip binary
+*.docx binary
