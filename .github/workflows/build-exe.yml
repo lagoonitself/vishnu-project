@@ -1,0 +1,45 @@
+name: Build Windows exe
+on:
+  workflow_dispatch:
+  push:
+    paths: [project.py, customer_support_data.csv, requirements.txt, build_exe_windows.bat, .github/workflows/build-exe.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with build_exe_windows.bat
+        shell: cmd
+        run: build_exe_windows.bat < nul
+      - name: Run the exe, closing each chart window like a user would
+        shell: pwsh
+        run: |
+          if (!(Test-Path dist\project.exe)) { throw "exe was not built" }
+          New-Item test -ItemType Directory | Out-Null
+          Copy-Item dist\project.exe, dist\customer_support_data.csv test
+          "`n" | Set-Content in.txt
+          $p = Start-Process test\project.exe -PassThru -NoNewWindow -RedirectStandardInput in.txt -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          $null = $p.Handle
+          $closed = 0; $end = (Get-Date).AddMinutes(4)
+          while (!$p.HasExited -and (Get-Date) -lt $end) {
+            $w = Get-Process project -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Figure*" }
+            if ($w) { Start-Sleep 1; $w | ForEach-Object { $null = $_.CloseMainWindow() }; $closed++; Start-Sleep 1 }
+            Start-Sleep -Milliseconds 300
+          }
+          Get-Content out.txt, err.txt
+          "Chart windows closed: $closed"
+          if (!$p.HasExited) { throw "exe did not finish" }
+          if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+          if ($closed -lt 5) { throw "expected 5 chart windows" }
+          if ((Get-ChildItem test\charts\*.png).Count -ne 5) { throw "expected 5 charts" }
+          if (!(Select-String -Quiet "Analysis completed successfully" out.txt)) { throw "did not complete" }
+          if (Compare-Object (Get-Content query_type_analysis.csv) (Get-Content test\query_type_analysis.csv)) { throw "summary differs" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-exe
+          path: |
+            dist/project.exe
+            dist/customer_support_data.csv
