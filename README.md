@@ -16,6 +16,8 @@ model or need an API key.
 | `How_It_Works.pdf` | Step-by-step directions, how the code works, and likely viva questions |
 | `Project_Report.docx`, `Project_Report.pdf` | The project report: Word version, and the same report as a fillable PDF |
 | `query_type_analysis.csv`, `charts/` | Output created by the program |
+| `Older_Reports/` | The original reports, for reference only. Do not submit these |
+| `AI_Customer_Support_Project.zip` | All of the above in one download |
 | `build_exe_windows.bat` | Builds `dist\project.exe` on Windows |
 
 ## Run it
