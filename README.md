@@ -13,7 +13,8 @@ model or need an API key.
 | `ai_customer_support_performance_basic.py` | The program exactly as printed in section 10 of the report |
 | `project.py` | Same analysis, plus file checks and support for building a Windows `.exe` |
 | `customer_support_data.csv` | The 50 sample records |
-| `Project_Report.pdf` | The 14-page project report |
+| `How_It_Works.pdf` | Step-by-step directions, how the code works, and likely viva questions |
+| `Project_Report.docx`, `Project_Report.pdf` | The project report: Word version, and the same report as a fillable PDF |
 | `query_type_analysis.csv`, `charts/` | Output created by the program |
 | `build_exe_windows.bat` | Builds `dist\project.exe` on Windows |
 
@@ -31,10 +32,9 @@ Each chart opens in its own window. **Close it to move on to the next one.**
 Double-click `build_exe_windows.bat`, then run `dist\project.exe`. Keep
 `customer_support_data.csv` in the same folder as the `.exe`.
 
+GitHub Actions also builds and tests the `.exe` on Windows whenever the code changes.
+
 ## Before submitting the report
 
-- Fill in the blanks on pages 1 and 2 (name, class, roll number, school, teacher).
-- Replace graphs 3 and 4 with `charts/03_average_response_time.png` and
-  `charts/04_customer_ratings.png`. The ones in the PDF were drawn from slightly
-  different data, so some bars do not match this CSV.
-- Section 11.1 numbers its steps 13–17; they should be 1–5.
+Open either the Word or the PDF version, click each blank on pages 1 and 2 and type.
+Then print it and get the certificate signed.
