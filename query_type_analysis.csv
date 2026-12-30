@@ -1,7 +1,7 @@
-Query_Type,Total_Cases,Resolved_Cases,Unresolved_Cases,Average_Response_Time,Average_Customer_Rating,Total_Interactions,Resolution_Rate_Percent
-Order Status,11,10,1.0,2.26,4.64,33,90.91
-Payment Issue,8,4,4.0,7.47,2.12,24,50.0
-Product Information,7,7,0.0,2.07,4.86,21,100.0
-Refund,10,7,3.0,4.42,3.3,28,70.0
-Return Request,7,4,3.0,5.38,2.71,14,57.14
-Technical Support,7,4,3.0,5.35,2.86,14,57.14
+Query_Type,Cases,Resolved,Unresolved,Avg_Time_Sec,Avg_Rating,Interactions,Resolved_Percent
+Order Status,11,10,1,2.26,4.64,33,90.91
+Payment Issue,8,4,4,7.47,2.12,24,50.0
+Product Information,7,7,0,2.07,4.86,21,100.0
+Refund,10,7,3,4.42,3.3,28,70.0
+Return Request,7,4,3,5.38,2.71,14,57.14
+Technical Support,7,4,3,5.35,2.86,14,57.14

@@ -1,0 +1,46 @@
+name: Build Windows exe
+on:
+  push:
+    branches: [claude/ecstatic-lovelace-517b8d]
+    paths: [project.py, .github/workflows/build-exe.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install pandas matplotlib pyinstaller
+          python -m PyInstaller --clean --onefile --console --name project project.py
+      - name: Use every menu option in the exe, closing each graph window like a user would
+        shell: pwsh
+        run: |
+          New-Item test -ItemType Directory | Out-Null
+          Copy-Item dist\project.exe, customer_support_data.csv test
+          "1`n`n2`n`n3`n`n4`n`n5`n`n6`n1`n2`n3`n4`n5`n0`n0`n" | Set-Content in.txt
+          $p = Start-Process test\project.exe -PassThru -NoNewWindow -RedirectStandardInput in.txt -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          $null = $p.Handle
+          $closed = 0; $end = (Get-Date).AddMinutes(5)
+          while (!$p.HasExited -and (Get-Date) -lt $end) {
+            $w = Get-Process project -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "Figure*" }
+            if ($w) { Start-Sleep 1; $w | ForEach-Object { $null = $_.CloseMainWindow() }; $closed++; Start-Sleep 1 }
+            Start-Sleep -Milliseconds 300
+          }
+          Get-Content out.txt, err.txt
+          "Graph windows closed: $closed"
+          if (!$p.HasExited) { $p.Kill(); throw "exe did not finish" }
+          if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+          if ($closed -ne 8) { throw "expected 8 graph windows" }
+          if ((Get-ChildItem test\charts\*.png).Count -ne 4) { throw "expected 4 graphs" }
+          if (!(Select-String -Quiet "Goodbye" out.txt)) { throw "did not exit from the menu" }
+          if (Compare-Object (Get-Content query_type_analysis.csv) (Get-Content test\query_type_analysis.csv)) { throw "report differs" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-exe
+          path: dist/project.exe
