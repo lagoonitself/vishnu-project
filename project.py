@@ -17,13 +17,13 @@ pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
 
 # ---------- Read the data ----------
-if not os.path.exists("customer_support_data.csv"):
-    print("customer_support_data.csv was not found.")
+if not os.path.exists("ai_customer_support_data.csv"):
+    print("ai_customer_support_data.csv was not found.")
     print("Extract the ZIP file and keep the CSV file beside this program.")
     input("Press Enter to close...")
     sys.exit()
 
-df = pd.read_csv("customer_support_data.csv")
+df = pd.read_csv("ai_customer_support_data.csv")
 
 # ---------- Series used by the program ----------
 # A Series is one column of values, each with a label (index)
