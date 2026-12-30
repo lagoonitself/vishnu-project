@@ -43,6 +43,6 @@ py project.py
 | `How_It_Works.pdf` | How to run it, how the code works, viva questions |
 | `Project_Report.docx`, `Project_Report.pdf` | The report to submit (Word, or fillable PDF) |
 | `query_type_analysis.csv`, `charts/` | Output made by the program |
-| `Older_Reports/` | Old reports, for reference only. Do not submit these |
+| `Older_Reports/` | Old reports, only on GitHub (not in the ZIP). Do not submit these |
 
 The data is fictional. The program does not use an AI model or need an API key.
