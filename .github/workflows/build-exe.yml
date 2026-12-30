@@ -4,7 +4,7 @@ on:
     branches: [claude/ecstatic-lovelace-517b8d]
     paths: [project.py, .github/workflows/build-exe.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -40,7 +40,12 @@ jobs:
           if ((Get-ChildItem test\charts\*.png).Count -ne 4) { throw "expected 4 graphs" }
           if (!(Select-String -Quiet "Goodbye" out.txt)) { throw "did not exit from the menu" }
           if (Compare-Object (Get-Content query_type_analysis.csv) (Get-Content test\query_type_analysis.csv)) { throw "report differs" }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: project-exe
-          path: dist/project.exe
+      - name: Save the tested exe in the repository
+        shell: bash
+        run: |
+          cp dist/project.exe project.exe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project.exe
+          git commit -m "Rebuild project.exe for the menu driven program"
+          git push
